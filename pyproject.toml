@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "msrbench"
+version = "0.1.0"
+description = "SkillComposer multi-skill retrieval, MSR-Bench evaluation, and Path-Rank inference and training"
+readme = "README.md"
+license = {text = "Apache-2.0"}
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.26"]
+
+[project.urls]
+Homepage = "https://github.com/Edwinbe/SkillComposer"
+Repository = "https://github.com/Edwinbe/SkillComposer"
+Releases = "https://github.com/Edwinbe/SkillComposer/releases"
+
+[project.optional-dependencies]
+selector = ["numpy>=1.26"]
+inference = ["torch>=2.4", "transformers>=4.51", "safetensors", "huggingface_hub"]
+training = ["torch>=2.4", "transformers>=4.51", "peft>=0.12", "safetensors", "PyYAML"]
+pipeline = [
+    "torch>=2.4",
+    "transformers>=4.51",
+    "peft>=0.12",
+    "safetensors",
+    "huggingface_hub",
+    "sentence-transformers>=5.0",
+    "requests>=2.32",
+    "jsonschema>=4.23",
+]
+
+[project.scripts]
+msr-retrieve = "skillcomposer.retrieve:main"
+msr-evaluate = "evaluation.evaluate:main"
+msr-select = "skillcomposer.selector:main"
+msr-score = "skillcomposer.score:main"
+
+[tool.setuptools.packages.find]
+include = ["skillcomposer*", "training*", "evaluation*"]
+
+[tool.setuptools.package-data]
+"training" = ["defaults.yaml"]

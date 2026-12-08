@@ -1,0 +1,22 @@
+model:
+  finetune: lora
+  lora_r: 16
+  lora_alpha: 32
+  max_length: 2048
+  bf16: true
+  gradient_checkpointing: true
+training:
+  seed: 20261023
+  learning_rate: 0.00001
+  epochs: 3
+  grpo_updates_per_rollout: 2
+  pairs_per_rollout: 2
+  microbatch_pairs: 4
+  gradient_clip: 1.0
+  clip_eps: 0.2
+  group_size: 16
+  candidates_per_state: 8
+  temperature: 1.5
+  credit_margin: 0.5
+  credit_weight: 0.2
+  max_credit_deficit: 2.0
