@@ -131,17 +131,6 @@ Benchmark files and the trained LoRA checkpoint are attached to the [`v0.1.0` Re
 | 📦 **Full Merged Checkpoint** (`SkillComposer-Rank-0.6B-Full`)<br>standalone merged 0.6B model on [`tencent/R3-rerank-0.6b`](https://huggingface.co/tencent/R3-rerank-0.6b) | [`SkillComposer-Rank-0.6B-Full.zip`](https://github.com/Edwinbe/SkillComposer/releases/download/v0.1.0/Path-Rank-0.6B-Full.zip)<br><sub>Apache-2.0</sub> |
 | 🔌 **LoRA Adapter** (`SkillComposer-Rank-0.6B`)<br>PEFT LoRA adapter on [`tencent/R3-rerank-0.6b`](https://huggingface.co/tencent/R3-rerank-0.6b) | [`SkillComposer-Rank-0.6B.zip`](https://github.com/Edwinbe/SkillComposer/releases/download/v0.1.0/Path-Rank-0.6B.zip)<br><sub>Apache-2.0</sub> |
 
-<details>
-<summary>📊 <strong>MSR-Bench</strong> · Skill and query distributions by domain (Figure 4)</summary>
-
-<p align="center">
-  <a href="assets/skillcomposer/figures/msr-bench.png">
-    <img src="assets/skillcomposer/figures/msr-bench.png" alt="Figure 4. Skill counts and query counts across the eight MSR-Bench domains." width="100%">
-  </a>
-</p>
-
-</details>
-
 ---
 
 <a name="data-preparation"></a>
