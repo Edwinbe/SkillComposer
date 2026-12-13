@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="172" height="24" viewBox="0 0 172 24" role="img" aria-labelledby="title">
+  <title id="title">MSR-Bench 3,000 queries</title>
+  <clipPath id="round"><rect width="172" height="24" rx="5"/></clipPath>
+  <g clip-path="url(#round)">
+    <path fill="#303d56" d="M0 0h81v24H0z"/>
+    <path fill="#484fbc" d="M81 0h91v24h-91z"/>
+  </g>
+  <g font-family="'Segoe UI',Arial,sans-serif" font-size="12" font-weight="600" text-anchor="middle" fill="#fff">
+    <text x="40.5" y="16.2">MSR-Bench</text>
+    <text x="126.5" y="16.2">3,000 queries</text>
+  </g>
+</svg>

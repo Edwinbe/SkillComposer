@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="117" height="24" viewBox="0 0 117 24" role="img" aria-labelledby="title">
+  <title id="title">Release v0.1.0</title>
+  <clipPath id="round"><rect width="117" height="24" rx="5"/></clipPath>
+  <g clip-path="url(#round)">
+    <path fill="#303d56" d="M0 0h62v24H0z"/>
+    <path fill="#167665" d="M62 0h55v24h-55z"/>
+  </g>
+  <g font-family="'Segoe UI',Arial,sans-serif" font-size="12" font-weight="600" text-anchor="middle" fill="#fff">
+    <text x="31" y="16.2">Release</text>
+    <text x="89.5" y="16.2">v0.1.0</text>
+  </g>
+</svg>
