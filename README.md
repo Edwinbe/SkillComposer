@@ -19,7 +19,7 @@
   <a href="#downloads">📥&nbsp;Downloads</a> &nbsp;
   <a href="#run-the-full-skillcomposer-pipeline">🚀&nbsp;Pipeline</a> &nbsp;
   <a href="#quick-start">⚡&nbsp;Quick&nbsp;Start</a> &nbsp;
-  <a href="#train-path-rank-with-path-credit-grpo">🧠&nbsp;Training</a>
+  <a href="#train-skillcomposer-rank-with-path-credit-grpo">🧠&nbsp;Training</a>
 </p>
 
 <p align="center">
@@ -45,11 +45,11 @@ This repository provides **SkillComposer** end-to-end multi-skill retrieval from
 ## ✨ Key Features
 
 - 🔍 **[Find complementary skills](#run-the-full-skillcomposer-pipeline)** by searching with the original query and its subqueries.
-- 🧭 **Score skills in context** with Path-Rank, which uses the queries leading to each subtask.
+- 🧭 **Score skills in context** with SkillComposer-Rank, which uses the queries leading to each subtask.
 - 🧩 **Select a skill set** using relevance, coverage, and diversity.
 - 🔄 **Check for gaps** against skill documentation and search again for unmet requirements.
 - 🧪 **Evaluate rankings** with SetCom, R@5, and R@10.
-- 🧠 **[Train Path-Rank](#train-path-rank-with-path-credit-grpo)** on contrastive path pairs with Path Credit GRPO.
+- 🧠 **[Train SkillComposer-Rank](#train-skillcomposer-rank-with-path-credit-grpo)** on contrastive path pairs with Path Credit GRPO.
 
 ---
 
@@ -66,7 +66,7 @@ SkillComposer/
 │   ├── evidence.py                # Cached evidence from skill documents
 │   ├── paths.py                   # Query paths and their ancestors
 │   ├── prompts.py                 # Decomposition, verification and search prompts
-│   ├── reranker.py                # Path-Rank model loading and inference
+│   ├── reranker.py                # SkillComposer-Rank model loading and inference
 │   ├── retrieve.py                # End-to-end retrieval
 │   ├── score.py                   # Single-path and multi-view scores
 │   └── selector.py                # Skill-set selection
@@ -103,7 +103,7 @@ cd SkillComposer
 
 Choose an installation for your task. The [package configuration](https://github.com/Edwinbe/SkillComposer/blob/main/pyproject.toml) lists the dependencies for each option.
 
-🚀 **Full pipeline** · Use a separate [vLLM server](#quick-start) and a Path-Rank checkpoint.
+🚀 **Full pipeline** · Use a separate [vLLM server](#quick-start) and a SkillComposer-Rank checkpoint.
 
 ```bash
 python -m pip install ".[pipeline]"
@@ -147,7 +147,7 @@ MSR-Bench_3000_hf/
     └── skill.jsonl
 ```
 
-Choose one of the two Path-Rank downloads and extract it before use.
+Choose one of the two SkillComposer-Rank downloads and extract it before use.
 
 - 🔌 **LoRA adapter** · Point `--adapter` to the directory containing `adapter_config.json`.
 - 📦 **Merged model** · Pass the model directory to `msr-retrieve --base` or `msr-score --backbone`.
@@ -195,9 +195,9 @@ msr-evaluate runs/msr-skillcomposer/predictions.jsonl \
 ```
 ---
 
-<a name="train-path-rank-with-path-credit-grpo"></a>
+<a name="train-skillcomposer-rank-with-path-credit-grpo"></a>
 
-## 🧠 Train Path-Rank with Path Credit GRPO
+## 🧠 Train SkillComposer-Rank with Path Credit GRPO
 
 <p align="center">
   <a href="assets/skillcomposer/figures/path-credit-grpo.png">
@@ -213,7 +213,7 @@ torchrun --standalone --nproc-per-node=2 -m training.train \
   --train train.jsonl \
   --library /path/to/MSR-Bench_3000_hf/skill/skill.jsonl \
   --backbone /path/to/R3-rerank-0.6b \
-  --output runs/path-rank
+  --output runs/skillcomposer-rank
 ```
 
 <a name="training-data"></a>
