@@ -4,10 +4,10 @@
 </h1>
 
 <p align="center">
-  <a href="https://github.com/Edwinbe/SkillComposer/releases/tag/v0.1.0"><img src="assets/skillcomposer/badges/badge-release.svg" alt="Release v0.1.0"></a>
-  <img src="assets/skillcomposer/badges/badge-python.svg" alt="Python 3.10+">
-  <a href="#downloads"><img src="assets/skillcomposer/badges/badge-benchmark.svg" alt="MSR-Bench 3,000 queries"></a>
-  <img src="assets/skillcomposer/badges/badge-model.svg" alt="SkillComposer-Rank-0.6B">
+  <a href="https://github.com/Edwinbe/SkillComposer/releases/tag/v0.1.0" title="View the v0.1.0 release on GitHub"><img src="assets/skillcomposer/badges/badge-release.svg" alt="Release v0.1.0"></a>
+  <a href="https://www.python.org/" title="Visit the Python website"><img src="assets/skillcomposer/badges/badge-python.svg" alt="Python 3.10+"></a>
+  <a href="#msr-bench-download" title="View the MSR-Bench download"><img src="assets/skillcomposer/badges/badge-benchmark.svg" alt="MSR-Bench 3,000 queries"></a>
+  <a href="#skillcomposer-rank-download" title="View the merged model and LoRA adapter downloads"><img src="assets/skillcomposer/badges/badge-model.svg" alt="SkillComposer-Rank-0.6B"></a>
 </p>
 
 <p align="center">
@@ -118,8 +118,8 @@ Benchmark files and the trained LoRA checkpoint are attached to the [`v0.1.0` Re
 
 | Resource | Download & license |
 | :--- | :---: |
-| 📚 **Benchmark** (`MSR-Bench`)<br>3,000 queries + 34,972 skills | [`MSR-Bench_3000_hf.zip`](https://github.com/Edwinbe/SkillComposer/releases/download/v0.1.0/MSR-Bench_3000_hf.zip)<br><sub>CC BY 4.0</sub> |
-| 📦 **Full Merged Checkpoint** (`SkillComposer-Rank-0.6B-Full`)<br>standalone merged 0.6B model on [`tencent/R3-rerank-0.6b`](https://huggingface.co/tencent/R3-rerank-0.6b) | [`SkillComposer-Rank-0.6B-Full.zip`](https://github.com/Edwinbe/SkillComposer/releases/download/v0.1.0/Path-Rank-0.6B-Full.zip)<br><sub>Apache-2.0</sub> |
+| <a name="msr-bench-download"></a>📚 **Benchmark** (`MSR-Bench`)<br>3,000 queries + 34,972 skills | [`MSR-Bench_3000_hf.zip`](https://github.com/Edwinbe/SkillComposer/releases/download/v0.1.0/MSR-Bench_3000_hf.zip)<br><sub>CC BY 4.0</sub> |
+| <a name="skillcomposer-rank-download"></a>📦 **Full Merged Checkpoint** (`SkillComposer-Rank-0.6B-Full`)<br>standalone merged 0.6B model on [`tencent/R3-rerank-0.6b`](https://huggingface.co/tencent/R3-rerank-0.6b) | [`SkillComposer-Rank-0.6B-Full.zip`](https://github.com/Edwinbe/SkillComposer/releases/download/v0.1.0/Path-Rank-0.6B-Full.zip)<br><sub>Apache-2.0</sub> |
 | 🔌 **LoRA Adapter** (`SkillComposer-Rank-0.6B`)<br>PEFT LoRA adapter on [`tencent/R3-rerank-0.6b`](https://huggingface.co/tencent/R3-rerank-0.6b) | [`SkillComposer-Rank-0.6B.zip`](https://github.com/Edwinbe/SkillComposer/releases/download/v0.1.0/Path-Rank-0.6B.zip)<br><sub>Apache-2.0</sub> |
 
 ---
