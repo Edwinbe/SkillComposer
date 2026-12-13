@@ -103,10 +103,17 @@ cd SkillComposer
 
 Choose an installation for your task. The [package configuration](https://github.com/Edwinbe/SkillComposer/blob/main/pyproject.toml) lists the dependencies for each option.
 
-| Task and prerequisites | Installation command |
-| :--- | :--- |
-| 🚀 **Full pipeline**<br>A separate [vLLM server](#quick-start) and a Path-Rank checkpoint | `python -m pip install ".[pipeline]"` |
-| 🧠 **Training**<br>Two CUDA GPUs with NCCL and a local backbone | `python -m pip install ".[training]"` |
+🚀 **Full pipeline** · Use a separate [vLLM server](#quick-start) and a Path-Rank checkpoint.
+
+```bash
+python -m pip install ".[pipeline]"
+```
+
+🧠 **Training** · Use two CUDA GPUs with NCCL and a local backbone.
+
+```bash
+python -m pip install ".[training]"
+```
 
 ---
 
