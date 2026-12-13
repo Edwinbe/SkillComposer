@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="107" height="24" viewBox="0 0 107 24" role="img" aria-labelledby="title">
+  <title id="title">Python 3.10+</title>
+  <clipPath id="round"><rect width="107" height="24" rx="5"/></clipPath>
+  <g clip-path="url(#round)">
+    <path fill="#303d56" d="M0 0h57v24H0z"/>
+    <path fill="#2566bc" d="M57 0h50v24h-50z"/>
+  </g>
+  <g font-family="'Segoe UI',Arial,sans-serif" font-size="12" font-weight="600" text-anchor="middle" fill="#fff">
+    <text x="28.5" y="16.2">Python</text>
+    <text x="82" y="16.2">3.10+</text>
+  </g>
+</svg>

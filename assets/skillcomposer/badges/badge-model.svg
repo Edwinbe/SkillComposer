@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="166" height="24" viewBox="0 0 166 24" role="img" aria-labelledby="title">
+  <title id="title">SkillComposer-Rank-0.6B</title>
+  <clipPath id="round"><rect width="166" height="24" rx="5"/></clipPath>
+  <g clip-path="url(#round)">
+    <path fill="#303d56" d="M0 0h122v24H0z"/>
+    <path fill="#743eb3" d="M122 0h44v24h-44z"/>
+  </g>
+  <g font-family="'Segoe UI',Arial,sans-serif" font-size="12" font-weight="600" text-anchor="middle" fill="#fff">
+    <text x="61" y="16.2">SkillComposer-Rank</text>
+    <text x="144" y="16.2">0.6B</text>
+  </g>
+</svg>
