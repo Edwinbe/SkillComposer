@@ -231,18 +231,12 @@ msr-retrieve \
 
 ### ⚡ Quick Start
 
-**1. 🖥️ Start an OpenAI-compatible vLLM server** for `Qwen/Qwen3.5-9B`.
+**1. 🖥️ Start an vLLM server**.
 
 ```bash
 vllm serve Qwen/Qwen3.5-9B \
   --served-model-name Qwen/Qwen3.5-9B \
   --host 127.0.0.1 --port 8000 --max-model-len 32768
-```
-
-🔎 In a second terminal, check that the server lists `Qwen/Qwen3.5-9B` before starting retrieval.
-
-```bash
-curl http://127.0.0.1:8000/v1/models
 ```
 
 **2. 📦 Install pipeline dependencies** and run `msr-retrieve` (using either `--adapter /path/to/SkillComposer-Rank-0.6B` or `--base /path/to/SkillComposer-Rank-0.6B-Full`).
@@ -256,23 +250,6 @@ msr-retrieve \
 msr-evaluate runs/msr-skillcomposer/predictions.jsonl \
   --root /path/to/MSR-Bench_3000_hf
 ```
-
-> 🧪 **Trying a few queries?** Add `--limit 5` to `msr-retrieve` and use a fresh directory such as `--run-dir runs/smoke`. Inspect `runs/smoke/predictions.jsonl` directly. Run `msr-evaluate` on the full benchmark only after generating a ranking for every reference query.
-
-<details>
-<summary>⚙️ <strong>Runtime Options</strong> · Rounds, custom inputs, offline execution, and checkpoints</summary>
-
-- ⏭️ Pass `--rounds 0` to run decomposition, retrieval, and path-aware reranking without iterative reflection.
-- 📝 Pass `--limit N` to run on the first `N` queries, or `--queries queries.jsonl --library skills.jsonl` to run on custom JSONL inputs (`query_id`/`query` and `id`/`text`).
-- 💾 On the first run, skill embeddings are encoded and cached in `--run-dir`.
-- 🔌 Set `--embedding-model`, `--base`, and `--qwen-tokenizer` to local directories with `--local-files-only` for offline execution, and `--device cuda:0` to select the retrieval GPU.
-- 🗂️ Optional `--frozen-embeddings` (`.npy` aligned with library row order) and `--score-library` (`skill_id`/`document` JSONL) are supported for precomputed inputs.
-- 🔖 Runs are automatically checkpointed per query under `--run-dir`. Re-running the same command resumes from existing checkpoints.
-- 🌐 Use `--qwen-url` to change the server base URL (default `http://127.0.0.1:8000/v1`).
-- 📁 Choose a new `--run-dir` when changing inputs or settings.
-
-</details>
-
 ---
 
 <a name="evaluate-a-ranking"></a>
