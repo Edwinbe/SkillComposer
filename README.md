@@ -44,12 +44,12 @@ This repository provides **SkillComposer** end-to-end multi-skill retrieval from
 
 ## ✨ Key Features
 
-- 🔍 **[Find complementary skills](#run-the-full-skillcomposer-pipeline)** by searching with the original query and its subqueries.
+- 🔍 **Find complementary skills** by searching with the original query and its subqueries.
 - 🧭 **Score skills in context** with SkillComposer-Rank, which uses the queries leading to each subtask.
 - 🧩 **Select a skill set** using relevance, coverage, and diversity.
 - 🔄 **Check for gaps** against skill documentation and search again for unmet requirements.
 - 🧪 **Evaluate rankings** with SetCom, R@5, and R@10.
-- 🧠 **[Train SkillComposer-Rank](#train-skillcomposer-rank-with-path-credit-grpo)** on contrastive path pairs with Path Credit GRPO.
+- 🧠 **Train SkillComposer-Rank** on contrastive path pairs with Path Credit GRPO.
 
 ---
 
@@ -86,7 +86,7 @@ SkillComposer/
 └── .gitignore
 ```
 
-📁 This [source tree](https://github.com/Edwinbe/SkillComposer) excludes [benchmark files](#data-preparation), model checkpoints, and run outputs.
+📁 This source tree excludes benchmark files, model checkpoints, and run outputs.
 
 ---
 
@@ -103,7 +103,7 @@ cd SkillComposer
 
 Choose an installation for your task. The [package configuration](https://github.com/Edwinbe/SkillComposer/blob/main/pyproject.toml) lists the dependencies for each option.
 
-🚀 **Full pipeline** · Use a separate [vLLM server](#quick-start) and a SkillComposer-Rank checkpoint.
+🚀 **Full pipeline** · Use a separate vLLM server and a SkillComposer-Rank checkpoint.
 
 ```bash
 python -m pip install ".[pipeline]"
@@ -135,7 +135,7 @@ Benchmark files and the trained LoRA checkpoint are attached to the [`v0.1.0` Re
 
 ## 📄 Data Preparation & Format
 
-📂 Extract the [benchmark archive](#downloads). Set `--benchmark` for retrieval and `--root` for evaluation to the directory containing both `query/` and `skill/`.
+📂 Extract the benchmark archive. Set `--benchmark` for retrieval and `--root` for evaluation to the directory containing both `query/` and `skill/`.
 
 ```text
 MSR-Bench_3000_hf/
@@ -253,3 +253,7 @@ This synthetic pair uses placeholder skill IDs. The same final question calls fo
 
 <a name="configuration"></a>
 
+### ⚙️ Configuration
+
+- 🎛️ Default hyperparameters match the paper configuration (`training/defaults.yaml`). Pass `--config` to override hyperparameters or `--smoke` for a quick verification run.
+- 💾 LoRA adapters are saved under the specified `--output` directory.
