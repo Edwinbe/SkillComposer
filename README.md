@@ -253,7 +253,3 @@ This synthetic pair uses placeholder skill IDs. The same final question calls fo
 
 <a name="configuration"></a>
 
-### ⚙️ Configuration
-
-- 🎛️ Default hyperparameters match the paper configuration (`training/defaults.yaml`). Pass `--config` to override hyperparameters or `--smoke` for a quick verification run.
-- 💾 LoRA adapters are saved under the specified `--output` directory.
