@@ -1,6 +1,6 @@
 <h1 align="center">Beyond Individual Matching: Towards Compositional Multi-Skill Retrieval</h1>
 <div align="center">
-
+</div>
 This repository provides **SkillComposer** end-to-end multi-skill retrieval from raw queries, the **MSR-Bench** ranking evaluator, the **Path-Rank-0.6B** inference scorer, the first-stage skill-set selector, and the Path Credit GRPO trainer.
 
 ## Downloads
