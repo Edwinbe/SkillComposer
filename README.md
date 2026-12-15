@@ -4,9 +4,10 @@
 </h1>
 
 <p align="center">
+  <a href="https://github.com/Edwinbe/SkillComposer/releases/tag/v0.1.0" title="View the v0.1.0 release on GitHub"><img src="assets/skillcomposer/badges/badge-release.svg" alt="Release v0.1.0"></a>
   <a href="https://www.python.org/" title="Visit the Python website"><img src="assets/skillcomposer/badges/badge-python.svg" alt="Python 3.10+"></a>
   <a href="#msr-bench-download" title="View the MSR-Bench download"><img src="assets/skillcomposer/badges/badge-benchmark.svg" alt="MSR-Bench 3,000 queries"></a>
-  <a href="#skillcomposer-rank-download" title="View the SkillComposer-Rank-0.6B model download"><img src="assets/skillcomposer/badges/badge-model.svg" alt="SkillComposer-Rank-0.6B"></a>
+  <a href="#skillcomposer-rank-download" title="View the merged model and LoRA adapter downloads"><img src="assets/skillcomposer/badges/badge-model.svg" alt="SkillComposer-Rank-0.6B"></a>
 </p>
 
 <p align="center">
@@ -120,12 +121,13 @@ python -m pip install ".[training]"
 
 ## 📥 Downloads
 
-Benchmark files and model weights are hosted on Hugging Face.
+Benchmark files and the trained LoRA checkpoint are attached to the [`v0.1.0` Release](https://github.com/Edwinbe/SkillComposer/releases/tag/v0.1.0).
 
-| Resource | Hugging Face & license |
+| Resource | Download & license |
 | :--- | :---: |
-| <a name="msr-bench-download"></a>📚 **Benchmark** (`MSR-Bench`)<br>3,000 queries + 34,972 skills | [Hugging Face Dataset](https://huggingface.co/datasets/EdwinZzzz/MSR-Bench)<br><sub>CC BY 4.0</sub> |
-| <a name="skillcomposer-rank-download"></a>📦 **Model** (`SkillComposer-Rank-0.6B`)<br>0.6B reranker initialized from [`tencent/R3-rerank-0.6b`](https://huggingface.co/tencent/R3-rerank-0.6b) | [Hugging Face Model](https://huggingface.co/EdwinZzzz/Path-aware-Reranker-0.6B)<br><sub>Apache-2.0</sub> |
+| <a name="msr-bench-download"></a>📚 **Benchmark** (`MSR-Bench`)<br>3,000 queries + 34,972 skills | [`MSR-Bench_3000_hf.zip`](https://github.com/Edwinbe/SkillComposer/releases/download/v0.1.0/MSR-Bench_3000_hf.zip)<br><sub>CC BY 4.0</sub> |
+| <a name="skillcomposer-rank-download"></a>📦 **Full Merged Checkpoint** (`SkillComposer-Rank-0.6B-Full`)<br>standalone merged 0.6B model on [`tencent/R3-rerank-0.6b`](https://huggingface.co/tencent/R3-rerank-0.6b) | [`SkillComposer-Rank-0.6B-Full.zip`](https://github.com/Edwinbe/SkillComposer/releases/download/v0.1.0/Path-Rank-0.6B-Full.zip)<br><sub>Apache-2.0</sub> |
+| 🔌 **LoRA Adapter** (`SkillComposer-Rank-0.6B`)<br>PEFT LoRA adapter on [`tencent/R3-rerank-0.6b`](https://huggingface.co/tencent/R3-rerank-0.6b) | [`SkillComposer-Rank-0.6B.zip`](https://github.com/Edwinbe/SkillComposer/releases/download/v0.1.0/Path-Rank-0.6B.zip)<br><sub>Apache-2.0</sub> |
 
 ---
 
@@ -133,20 +135,22 @@ Benchmark files and model weights are hosted on Hugging Face.
 
 ## 📄 Data Preparation & Format
 
-📂 Download the benchmark from Hugging Face. Set `--benchmark` for retrieval and `--root` for evaluation to the local directory containing both `query/` and `skill/`.
+📂 Extract the benchmark archive. Set `--benchmark` for retrieval and `--root` for evaluation to the directory containing both `query/` and `skill/`.
 
 ```text
-MSR-Bench/
+MSR-Bench_3000_hf/
 ├── query/
-│   └── *.jsonl
+│   ├── simple.jsonl
+│   ├── medium.jsonl
+│   └── hard.jsonl
 └── skill/
     └── skill.jsonl
 ```
 
-Download the `SkillComposer-Rank-0.6B` checkpoint from Hugging Face (or pass its Hugging Face model ID directly):
+Choose one of the two SkillComposer-Rank downloads and extract it before use.
 
-- 📦 **Merged model** · Pass the model directory or Hugging Face ID to `msr-retrieve --base` or `msr-score --backbone`.
-- 🔌 **LoRA adapter** *(if using an adapter checkpoint)* · Point `--adapter` to the directory containing `adapter_config.json`.
+- 🔌 **LoRA adapter** · Point `--adapter` to the directory containing `adapter_config.json`.
+- 📦 **Merged model** · Pass the model directory to `msr-retrieve --base` or `msr-score --backbone`.
 
 ---
 
