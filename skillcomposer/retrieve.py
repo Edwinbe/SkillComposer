@@ -18,7 +18,6 @@ from .selector import GRAM_REGULARIZATION, SCORE_SCALE, rank_skills
 
 EMBEDDING_MODEL = "tencent/R3-embedding-0.6b"
 EMBEDDING_REVISION = "9df7e112330d858f4fd0a9d1aa5e1def15d5d25a"
-DIFFICULTIES = ("simple", "medium", "hard")
 
 
 def model_label(value):
@@ -44,7 +43,12 @@ def load_documents(path):
 
 
 def load_queries(inputs, benchmark):
-    files = [benchmark / "query" / f"{level}.jsonl" for level in DIFFICULTIES] if benchmark else [inputs]
+    if benchmark:
+        files = sorted((benchmark / "query").glob("*.jsonl"))
+        if not files:
+            raise ValueError(f"No query JSONL files found under {benchmark / 'query'}")
+    else:
+        files = [inputs]
     seeds = []
     seen = set()
     for path in files:

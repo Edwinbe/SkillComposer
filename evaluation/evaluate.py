@@ -4,7 +4,6 @@ import json
 from pathlib import Path
 
 
-DIFFICULTIES = ("simple", "medium", "hard")
 REPORT_GROUPS = ("single", "multi", "overall")
 METRICS = ("SetCom", "R@5", "R@10")
 
@@ -17,9 +16,12 @@ def rows(path):
 
 
 def load_references(root):
+    query_files = sorted((root / "query").glob("*.jsonl"))
+    if not query_files:
+        raise ValueError(f"No query JSONL files found under {root / 'query'}")
     references = {}
-    for difficulty in DIFFICULTIES:
-        for row in rows(root / "query" / f"{difficulty}.jsonl"):
+    for path in query_files:
+        for row in rows(path):
             query_id = row["id"]
             gold = frozenset(row["skill_ids"])
             alternatives = frozenset(frozenset(s) for s in row.get("alternative_skill_sets", []))
@@ -27,7 +29,7 @@ def load_references(root):
                 raise ValueError(f"Invalid or duplicate annotation for {query_id}")
             if gold in alternatives or any(len(s) != len(gold) for s in alternatives):
                 raise ValueError(f"Invalid alternative skill set for {query_id}")
-            references[query_id] = (difficulty, gold, alternatives)
+            references[query_id] = (gold, alternatives)
     return references
 
 
@@ -58,7 +60,7 @@ def evaluate(root, predictions, *, strict_gold=False):
         ):
             raise ValueError(f"Expected at least ten unique known skill IDs for {query_id}")
         seen.add(query_id)
-        difficulty, gold, alternatives = references[query_id]
+        gold, alternatives = references[query_id]
         metrics = score_ranking(ranking, gold, () if strict_gold else alternatives)
         results["single" if len(gold) == 1 else "multi"].append(metrics)
         results["overall"].append(metrics)
